@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery — DigiSafe</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">🛡️ DigiSafe</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+      <li><a href="references.html">References</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </nav>
+
+  <section class="page-hero">
+    <h1>Safety <span class="accent">Gallery</span></h1>
+    <p>Visual guides to help you stay safe online</p>
+  </section>
+
+  <section class="gallery-section">
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+      <button class="filter-btn" onclick="filterGallery('passwords', this)">Passwords</button>
+      <button class="filter-btn" onclick="filterGallery('privacy', this)">Privacy</button>
+      <button class="filter-btn" onclick="filterGallery('scams', this)">Scams</button>
+    </div>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-item" data-cat="passwords" onclick="openModal(this)">
+        <img src="safety1.jpg" alt="Password Safety" onerror="this.parentElement.style.background='#1a2235'"/>
+        <div class="gallery-overlay">
+          <h3>Password Safety</h3>
+          <p>Click to learn more</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="privacy" onclick="openModal(this)">
+        <img src="safety2.webp" alt="Online Privacy" onerror="this.parentElement.style.background='#1a2235'"/>
+        <div class="gallery-overlay">
+          <h3>Online Privacy</h3>
+          <p>Click to learn more</p>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="scams" onclick="openModal(this)">
+        <img src="safety3.png" alt="Avoiding Scams" onerror="this.parentElement.style.background='#1a2235'"/>
+        <div class="gallery-overlay">
+          <h3>Avoiding Scams</h3>
+          <p>Click to learn more</p>
+        </div>
+      </div>
+
+      <div class="gallery-item placeholder-card" data-cat="passwords">
+        <div class="placeholder-inner">
+          <span>🔑</span>
+          <h3>Two-Factor Auth</h3>
+          <p>Always enable 2FA on your important accounts for an extra layer of protection.</p>
+        </div>
+      </div>
+
+      <div class="gallery-item placeholder-card" data-cat="privacy">
+        <div class="placeholder-inner">
+          <span>🌐</span>
+          <h3>Social Media Privacy</h3>
+          <p>Review your privacy settings regularly. Don't overshare personal information online.</p>
+        </div>
+      </div>
+
+      <div class="gallery-item placeholder-card" data-cat="scams">
+        <div class="placeholder-inner">
+          <span>🚨</span>
+          <h3>Phishing Awareness</h3>
+          <p>Never click unknown links. Verify the sender before opening any attachment.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="modal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <img id="modal-img" src="" alt=""/>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>🛡️ DigiSafe &copy; 2025 — Interactive Multimedia Final Project</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
